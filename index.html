@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CineLab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="slider.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">
+        <img src="Images/CineLab.jpg" alt="Логотип">
+    </div>
+    <div class="burger">
+        <span></span>
+    </div>
+</header>
+
+<nav class="nav">
+    <ul>
+        <div class="logo">
+            <img src="Images/CineLab.jpg" alt="Логотип">
+        </div>
+        <li><a href="index.html" class="active">Головна</a></li>
+        <li><a href="movies.html">Афіша</a></li>
+        <li><a href="soon.html">Скоро у кіно</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+        <li><a href="login.html">Особистий кабінет</a></li>
+    </ul>
+</nav>
+<div class="overlay"></div>
+
+<div class="slider-wrapper">
+    <button class="nav-btn prev-btn" aria-label="Назад">❮</button>
+    <button class="nav-btn next-btn" aria-label="Вперед">❯</button>
+    <div class="container" id="slider"><!-- Завантаження фільмів з бази даних --></div>
+    <div class="dots-container" id="dotsContainer"></div>
+</div>
+
+<main class="home-main-content">
+    <section class="news-section">
+        <h2 class="home-title">Новини та Акції CineLab</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <span class="news-badge-pink">Акція</span>
+                <h3><ion-icon name="star-outline"></ion-icon> Нічні кіномарафони у CineLab</h3>
+                <p>Кожної п'ятниці та суботи купуйте один квиток на нічний нон-стоп показ одразу трьох головних блокбастерів сезону! Попкорн та напої для нічних глядачів діють зі знижкою 30%.</p>
+            </div>
+            <div class="news-card">
+                <span class="news-badge-cyan">Новини</span>
+                <h3><ion-icon name="school-outline"></ion-icon> Студентський Cyber-Day</h3>
+                <p>Покажіть свій студентський квиток або завантажений інтерфейс особистого кабінету CineLab на касі щосереди та отримуйте фіксовану вартість 80 грн на будь-який сеанс!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 class="home-title">Часті питання (FAQ)</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3><ion-icon name="help-outline"></ion-icon> Чи потрібно друкувати електронний квиток?</h3>
+                <p>Ні, не потрібно. Достатньо зайти в Особистий кабінет зі свого смартфона, відкрити вкладку "Ваші замовлені квитки" та показати екран із деталями замовлення (ID місця) контролеру при вході в зал.</p>
+            </div>
+            <div class="faq-item">
+                <h3><ion-icon name="help-outline"></ion-icon> За скільки хвилин розпочинається запуск до кінозалу?</h3>
+                <p>Запуск глядачів у зал розпочинається за 10–15 хвилин до початку сеансу, вказаного у квитку, як тільки закінчується підготовка залу та очищення між показами.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="menu.js"></script>
+<script src="slider.js"></script>
+<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

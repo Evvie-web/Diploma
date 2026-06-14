@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CineLab - Авторизація</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">
+        <img src="Images/CineLab.jpg" alt="Логотип">
+    </div>
+    <div class="burger">
+        <span></span>
+    </div>
+</header>
+<nav class="nav">
+    <ul>
+        <div class="logo">
+            <img src="Images/CineLab.jpg" alt="Логотип">
+        </div>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="movies.html">Афіша</a></li> <!-- Обновили ссылку на новое имя -->
+        <li><a href="soon.html">Скоро у кіно</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+        <li><a href="login.html" class="active">Особистий кабінет</a></li>
+    </ul>
+</nav>
+<div class="overlay"></div>
+
+<div class="wrapper" id="auth-wrapper">
+    <span class="icon-close"><ion-icon name="close-outline"></ion-icon></span>
+
+    <!-- Логін -->
+    <div class="form-box login">
+        <h2>Логін</h2>
+        <form id="login-form">
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                <input type="email" id="login-email" placeholder=" " required>
+                <label>Email</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                <input type="password" id="login-password" placeholder=" " required>
+                <label>Пароль</label>
+            </div>
+            <div class="remember-forgot">
+                <label><input type="checkbox"> Запам'ятати мене</label>
+                <a href="#"  id="btn-forgot-password">Забули пароль?</a>
+            </div>
+            <button type="submit" class="btn">Логін</button>
+            <div class="login-register">
+                <p>Не маєте особистого кабінету? <a href="#" class="register-link"> Зареєструватися</a></p>
+            </div>
+        </form>
+    </div>
+    <!-- Реєстрація -->
+    <div class="form-box register">
+        <h2>Реєстрація</h2>
+        <form id="register-form">
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                <input type="text" id="reg-name" placeholder=" " required>
+                <label>Ім'я</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                <input type="text" id="reg-surname" placeholder=" " required>
+                <label>Прізвище</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="calendar-outline"></ion-icon></span>
+                <input type="text" id="reg-birthdate" placeholder=" " required>
+                <label>Дата народження</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="call-outline"></ion-icon></span>
+                <input type="tel" id="reg-phone" placeholder=" " required>
+                <label>Телефон</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                <input type="email" id="reg-email" placeholder=" " required>
+                <label>Email</label>
+            </div>
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                <input type="password" id="reg-password" placeholder=" " required>
+                <label>Пароль</label>
+            </div>
+            <div class="remember-forgot">
+                <label><input type="checkbox" required> Я погоджуюся з умовами та положеннями</label>
+            </div>
+            <button type="submit" class="btn">Зареєструватися</button>
+            <div class="login-register">
+                <p>Маєте вже особистий кабінет? <a href="#" class="login-link">Логін</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Особистий кабінет -->
+<main id="cabinet-block" class="cabinet-section hidden-block">
+    <div class="cabinet-header">
+        <h2>Особистий кабінет: <span id="cabinet-user-name">Користувач</span></h2>
+        <button id="btn-logout" class="btn-danger">Вийти</button>
+    </div>
+
+    <h3>Ваші замовлені квитки:</h3>
+    <div id="tickets-container">
+        <p class="tickets-loading">Завантаження квитків...</p>
+    </div>
+</main>
+<!-- Без авторизации-->
+<div id="no-auth-block" class="no-auth-section">
+    <h2>Ласкаво просимо до CineLab!</h2>
+    <p>Щоб переглянути свої квитки та керувати профілем, будь ласка, увійдіть до кабінету.</p>
+    <button class="btn open-login-btn center-btn">Увійти / Зареєструватися</button>
+</div>
+
+<script src="menu.js"></script>
+<script src="login.js"></script>
+<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

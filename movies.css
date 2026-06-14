@@ -1,0 +1,133 @@
+.movie-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.movie-card {
+    display: flex;
+    gap: 24px;
+    background-color: #0c0714; /* Темна кіберпанк-підкладка замість старого кольору */
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    /* 💡 ЗМІНЕНО: Тінь тепер м'яко світиться новою чистою бірюзою #10FEE2 */
+    box-shadow: 0 4px 20px rgba(16, 254, 226, 0.15);
+    /* 💡 ЗМІНЕНО: Тонка футуристична рамка нового фіолетового кольору #6715FF */
+    border: 1px solid rgba(103, 21, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(16, 254, 226, 0.3);
+}
+
+/* Постер */
+.movie-poster img {
+    width: 180px;
+    height: 260px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Опис */
+.movie-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1;
+}
+
+.movie-info h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 26px;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.movie-info h3 {
+    margin: 12px 0 4px 0;
+    font-size: 13px;
+    color: #10FEE2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.movie-info h3::after {
+    content: ":";
+}
+
+.movie-info p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #D1D5DB;
+}
+
+/* Кнопка купить */
+.movie-btn {
+    display: inline-block;
+    margin-top: auto;
+    padding: 12px 28px;
+    background-color: #FE14BB;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    align-self: flex-start;
+    box-shadow: 0 0 10px rgba(254, 20, 187, 0.3);
+}
+
+.movie-btn:hover {
+    background-color: #C401DB;
+    box-shadow: 0 0 18px rgba(254, 20, 187, 0.6);
+    transform: translateY(-1px);
+}
+
+.movies-empty-msg {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    padding: 40px 0;
+    font-family: sans-serif;
+}
+
+.movies-main-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .movie-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    .movie-poster img {
+        width: 100%;
+        max-width: 220px;
+        height: 310px;
+        margin: 0 auto 16px auto;
+    }
+    .movie-info h2 {
+        font-size: 22px;
+    }
+    .movie-btn {
+        align-self: center;
+        width: 100%;
+        max-width: 220px;
+        margin-top: 15px;
+    }
+    .movie-btn:hover {
+        background-color: #C401DB;
+    }
+}

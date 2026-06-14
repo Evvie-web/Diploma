@@ -1,0 +1,418 @@
+.wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 440px;
+    background: rgba(9, 5, 20, 0.15);
+    border: 2px solid rgba(103, 21, 255, 0.4);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(103, 21, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform .5s ease, height .2s ease;
+    z-index: 999999;
+}
+
+.wrapper.active-popup {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.wrapper.active {
+    height: 700px;
+}
+
+.wrapper .form-box {
+    width: 100%;
+    padding: 40px;
+}
+
+.wrapper .form-box.login {
+    transition: transform .18s ease;
+    transform: translateX(0);
+}
+
+.wrapper.active .form-box.login {
+    transition: none;
+    transform: translateX(-400px);
+}
+
+.wrapper .form-box.register {
+    position: absolute;
+    transition: none;
+    transform: translateX(400px);
+}
+
+.wrapper.active .form-box.register {
+    transition: transform .18s ease;
+    transform: translateX(0);
+}
+
+.wrapper.active .form-box.register .input-box {
+    margin: 20px 0;
+}
+
+.wrapper .icon-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: var(--color-indigo);
+    font-size: 2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+.wrapper .icon-close:hover {
+    background: var(--color-fuchsia);
+}
+
+.form-box h2 {
+    font-size: 2em;
+    color: rgba(255, 255, 255, .7);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #fff;
+    margin: 30px 0;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: #fff;
+    font-weight: 500;
+    pointer-events: none;
+    transition: .5s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:not(:placeholder-shown) ~ label {
+    top: -5px;
+    font-size: 0.9em;
+    color: var(--color-cyan);
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: #fff;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: var(--color-cyan);
+    line-height: 57px;
+}
+
+.remember-forgot {
+    font-size: .9em;
+    color: #fff;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.remember-forgot label input {
+    accent-color: var(--color-cyan);
+    margin-right: 3px;
+}
+
+.remember-forgot a {
+    color: var(--color-cyan);
+    text-decoration: none;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 8px var(--color-cyan);
+}
+
+.btn {
+    width: 100%;
+    height: 45px;
+    background: var(--color-pink);
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(254, 20, 187, 0.3);
+}
+
+.btn:hover {
+    background: var(--color-fuchsia);
+    box-shadow: 0 0 15px rgba(254, 20, 187, 0.5);
+}
+
+.login-register {
+    font-size: .9em;
+    color: #fff;
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+}
+
+.login-register p a {
+    color: var(--color-cyan);
+    text-decoration: none;
+    font-weight: 600;
+    transition: text-shadow 0.2s;
+}
+
+.login-register p a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 8px var(--color-cyan);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) sepia(1) saturate(5) hue-rotate(130deg);
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.input-box input[type="date"] {
+    color: #fff;
+}
+
+/* Авторизований користувач */
+.cabinet-section {
+    padding: 40px;
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(103, 21, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 2px solid var(--color-indigo);
+    box-shadow: 0 0 25px rgba(103, 21, 255, 0.25);
+    color: #fff;
+}
+
+.hidden-block {
+    display: none;
+}
+
+.cabinet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(103, 21, 255, 0.2);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+#cabinet-user-name {
+    color: var(--color-cyan);
+    text-shadow: 0 0 8px rgba(16, 254, 226, 0.3);
+}
+
+.btn-danger {
+    padding: 10px 20px;
+    background: #d21034;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease, box-shadow 0.3s;
+}
+
+.btn-danger:hover {
+    background: #b00e2b;
+    box-shadow: 0 0 12px rgba(210, 16, 52, 0.4);
+}
+
+.tickets-loading {
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 20px;
+}
+
+/* Неавторизований користувач */
+.no-auth-section {
+    text-align: center;
+    margin-top: 100px;
+    color: #fff;
+}
+
+.no-auth-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px var(--color-indigo);
+}
+
+.no-auth-section p {
+    font-size: 1.2em;
+    color: #D1D5DB;
+    margin-bottom: 30px;
+}
+
+.center-btn {
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        width: 90%;
+        height: 500px;
+        max-height: 90vh;
+        padding: 10px;
+        background: #090514;
+    }
+    .wrapper.active {
+        height: 620px;
+    }
+    .wrapper .form-box {
+        padding: 30px 20px;
+    }
+    .form-box h2 {
+        font-size: 1.8em;
+    }
+    .input-box {
+        margin: 20px 0;
+        height: 45px;
+    }
+    .input-box .icon {
+        line-height: 52px;
+    }
+    .remember-forgot {
+        font-size: 0.85em;
+        margin: -10px 0 15px;
+    }
+    .wrapper .icon-close {
+        width: 40px;
+        height: 40px;
+        font-size: 1.8em;
+    }
+    .cabinet-section {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+    .cabinet-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .cabinet-header h2 {
+        font-size: 1.4em;
+    }
+    .btn-danger {
+        width: 100%;
+    }
+    .no-auth-section {
+        margin-top: 60px;
+        padding: 0 20px;
+    }
+    .no-auth-section h2 {
+        font-size: 1.8em;
+    }
+    .no-auth-section p {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 360px) {
+    .wrapper {
+        width: 95%;
+    }
+    .remember-forgot {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.ticket-card {
+    display: flex;
+    gap: 15px;
+    background: rgba(103, 21, 255, 0.04);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(16, 254, 226, 0.2);
+    align-items: center;
+}
+
+.ticket-img {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticket-info h4 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.ticket-session {
+    font-size: 0.9em;
+    color: #D1D5DB;
+    margin-bottom: 3px;
+}
+
+.ticket-details {
+    font-size: 0.9em;
+    color: var(--color-lime);
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(138, 255, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+    .ticket-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .ticket-img {
+        width: 100px;
+        height: 150px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .wrapper {
+        width: 95%;
+    }
+    .remember-forgot {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

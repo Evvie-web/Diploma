@@ -1,0 +1,126 @@
+h1 {
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 30px;
+    text-align: center;
+    text-shadow:
+            0 0 7px var(--color-cyan),
+            0 0 15px var(--color-cyan),
+            0 0 40px var(--color-cyan),
+            0 0 80px var(--color-cyan);
+}
+
+.wrapper {
+    width: 90%;
+    max-width: 650px;
+    height: auto;
+    padding: 30px 40px;
+    box-sizing: border-box;
+    margin: 0 auto 30px auto;
+    box-shadow: 0 0 5px var(--color-cyan),
+    0 0 25px var(--color-lime),
+    0 0 50px var(--color-indigo),
+    0 0 100px var(--color-pink);
+    background: rgba(38, 163, 134, 0.15);
+    border: 2px solid var(--color-lime);
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+.wrapper ol {
+    padding-left: 20px;
+}
+
+.wrapper li {
+    font-size: 1.2em;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    padding-left: 5px;
+}
+
+.wrapper ol li::marker {
+    color: var(--color-cyan);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.wrapper-contacts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    max-width: 650px;
+    height: auto;
+    padding: 30px;
+    box-sizing: border-box;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 0 5px var(--color-pink),
+    0 0 25px var(--color-pink),
+    0 0 50px var(--color-fuchsia),
+    0 0 100px var(--color-fuchsia);
+    background: rgba(163, 38, 157, 0.15);
+    border: 2px solid var(--color-pink);
+    border-radius: 15px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.wrapper-contacts h2 {
+    margin: 10px 0 15px 0;
+    font-size: 20px;
+    color: var(--color-cyan);
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(16, 254, 226, 0.3);
+}
+
+.contact-item h2::after {
+    content: ":";
+}
+
+.wrapper-contacts p {
+    margin: 5px 0;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.contact-item h2 {
+    font-size: 16px;
+    color: #8FD3FF;
+    margin: 0;
+    text-shadow: none;
+    text-transform: none;
+}
+
+@media (max-width: 768px) {
+    .wrapper, .wrapper-contacts {
+        width: 95%;
+        padding: 20px 15px;
+    }
+    .wrapper ol {
+        padding-left: 25px;
+    }
+    h1 {
+        font-size: 1.6em;
+        padding: 15px;
+    }
+    .contact-item {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+        padding-bottom: 10px;
+    }
+}

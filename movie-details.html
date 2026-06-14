@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineLab - Деталі фільму</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="movies.css">
+    <link rel="stylesheet" href="movie-details.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">
+        <img src="Images/CineLab.jpg" alt="Логотип">
+    </div>
+    <div class="burger">
+        <span></span>
+    </div>
+</header>
+
+<nav class="nav">
+    <ul>
+        <div class="logo">
+            <img src="Images/CineLab.jpg" alt="Логотип">
+        </div>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="movies.html" class="active">Aфіша</a></li>
+        <li><a href="soon.html">Скоро у кіно</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+        <li><a href="login.html">Особистий кабінет</a></li>
+    </ul>
+</nav>
+<div class="overlay"></div>
+
+<main id="movie-detail-container" class="movie-detail-container">
+    <p class="movie-detail-loading">Завантаження інформації про фільм...</p>
+</main>
+
+<script src="menu.js"></script>
+<script src="movieDetails.js"></script>
+</body>
+</html>
